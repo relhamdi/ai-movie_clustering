@@ -3,10 +3,9 @@ from typing import List
 
 import nltk
 import pandas as pd
-from config import KEEP_STOPWORDS, OMDB_CSV_PATH, WIKI_CSV_PATH
+from config import KEEP_STOPWORDS
 from gensim.utils import simple_preprocess
 from nltk.corpus import stopwords
-from utils.decorators import to_time
 
 nltk.download("stopwords")
 stop_words = set(stopwords.words("english"))
