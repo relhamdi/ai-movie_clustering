@@ -78,6 +78,7 @@ def main():
                         f"[FAIL] Error on {row['title']} (IMDB: {imdb_id}) ",
                         f"-> {data.get('Error', 'Unknown error')}.",
                     )
+                    df.loc[df["imdb_id"] == imdb_id, "omdb_status"] = ENRICHMENT_FAIL
                 break
 
             # API key rate limit
