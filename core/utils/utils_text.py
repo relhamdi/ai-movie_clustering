@@ -57,11 +57,10 @@ def build_enriched_row(row: pd.Series) -> List[str]:
     """
     tokens = []
 
-    # Add overview and wiki overview if available
-    if row.get("overview"):
-        tokens += simple_preprocess(clean_text(row["overview"]), deacc=True)
-    if row.get("overview_wiki"):
-        tokens += simple_preprocess(clean_text(row["overview_wiki"]), deacc=True)
+    # Add overviews if available
+    for col_name in ["overview", "overview_omdb", "overview_wiki"]:
+        if row.get(col_name):
+            tokens += simple_preprocess(clean_text(row[col_name]), deacc=True)
 
     # Add genre tokens
     if row.get("genres") and isinstance(row["genres"], str):
