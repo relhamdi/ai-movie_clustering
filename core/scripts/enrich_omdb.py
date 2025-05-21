@@ -29,6 +29,7 @@ def main():
     else:
         df = load_clean_dataset(CSV_PATH)
         df["omdb_status"] = ""
+        df["overview_omdb"] = ""
 
     # Filter for elements not done
     df_filtered = df[df["omdb_status"].isna()].reset_index(drop=True)
@@ -62,8 +63,7 @@ def main():
 
                     # If data is new compared to the original overview, add it
                     if long_plot and long_plot != "N/A" and long_plot not in original:
-                        enriched = f"{original.strip()} {long_plot.strip()}"
-                        df.loc[df["imdb_id"] == imdb_id, "overview"] = enriched
+                        df.loc[df["imdb_id"] == imdb_id, "overview_omdb"] = long_plot
                         df.loc[df["imdb_id"] == imdb_id, "omdb_status"] = (
                             ENRICHMENT_DONE
                         )
