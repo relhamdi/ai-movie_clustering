@@ -42,6 +42,7 @@ def main():
         if not isinstance(imdb_id, str) or imdb_id.strip() == "":
             df.loc[df["imdb_id"] == imdb_id, "omdb_status"] = ENRICHMENT_FAIL
             continue
+        print(f"On film {i}/{len(df_filtered)}")
 
         success = True
         while key_index < len(OMDB_API_KEYS):
