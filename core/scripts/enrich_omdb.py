@@ -7,6 +7,7 @@ from config import (
     CSV_PATH,
     ENRICHMENT_DONE,
     ENRICHMENT_FAIL,
+    ENRICHMENT_SKIP,
     OMDB_API_KEYS,
     OMDB_CSV_PATH_TEMP,
 )
@@ -68,7 +69,7 @@ def main():
                         print(f"[OK] {row['title']} (IMDB: {imdb_id}).")
                     # Else, skip it
                     else:
-                        df.loc[df["imdb_id"] == imdb_id, "omdb_status"] = "skip"
+                        df.loc[df["imdb_id"] == imdb_id, "omdb_status"] = ENRICHMENT_SKIP
                         print(f"[SKIP] {row['title']} (IMDB: {imdb_id}).")
 
                 # Request failed
