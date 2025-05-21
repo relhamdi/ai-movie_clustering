@@ -37,6 +37,8 @@ CSV_PATH = join(DATA_FOLDER, "TMDB_all_movies.csv")
 CSV_PATH_ENRICHED = join(DATA_FOLDER, "films_enriched_full.csv")
 OMDB_CSV_PATH = join(DATA_FOLDER, "films_enriched_omdb.csv")
 WIKI_CSV_PATH = join(DATA_FOLDER, "films_enriched_wiki.csv")
+OMDB_CSV_PATH_TEMP = join(OUTPUT_FOLDER, "films_enriched_omdb.csv")
+WIKI_CSV_PATH_TEMP = join(OUTPUT_FOLDER, "films_enriched_wiki.csv")
 
 MODEL_PATH = join(
     MODELS_FOLDER,

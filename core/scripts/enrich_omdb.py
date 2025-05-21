@@ -8,7 +8,7 @@ from config import (
     ENRICHMENT_DONE,
     ENRICHMENT_FAIL,
     OMDB_API_KEYS,
-    OMDB_CSV_PATH,
+    OMDB_CSV_PATH_TEMP,
 )
 from utils.utils_data import load_clean_dataset
 
@@ -21,9 +21,9 @@ DELAY_BETWEEN_CALLS = 0.5
 def main():
     # Data loading
     print("Loading dataset...")
-    if exists(OMDB_CSV_PATH):
-        print(f"[INFO] Existing data at '{OMDB_CSV_PATH}'.")
-        df = pd.read_csv(OMDB_CSV_PATH, low_memory=False)
+    if exists(OMDB_CSV_PATH_TEMP):
+        print(f"[INFO] Existing data at '{OMDB_CSV_PATH_TEMP}'.")
+        df = pd.read_csv(OMDB_CSV_PATH_TEMP, low_memory=False)
         print(df["omdb_status"].value_counts(dropna=False))
     else:
         df = load_clean_dataset(CSV_PATH)
@@ -97,13 +97,13 @@ def main():
             break
 
         # Save every 10 requests
-        if i % 10 == 0:
-            df.to_csv(OMDB_CSV_PATH, index=False)
+        if i % 1000 == 0:
+            df.to_csv(OMDB_CSV_PATH_TEMP, index=False)
             print(f"[SAVE] {i} elements done.")
 
     # Last save
-    df.to_csv(OMDB_CSV_PATH, index=False)
-    print(f"[SAVE] Full save to '{OMDB_CSV_PATH}'.")
+    df.to_csv(OMDB_CSV_PATH_TEMP, index=False)
+    print(f"[SAVE] Full save to '{OMDB_CSV_PATH_TEMP}'.")
 
 
 if __name__ == "__main__":

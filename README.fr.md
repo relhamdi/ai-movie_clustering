@@ -75,7 +75,7 @@ uv pip install -e .
 ```
 > Sinon, vous pouvez lancer manuellement les fichiers listés dans les commandes du fichier `pyproject.toml`.
 
-Chaque script génère un nouveau jeu de données dans `core/data`, utilisable pour l'entraînement.
+Chaque script génère un nouveau jeu de données dans `core/output`, qui pourra être copié dans `core/data`, afin d'être utilisable pour l'entraînement.
 
 
 ### 2. Entraînement

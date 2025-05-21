@@ -75,7 +75,7 @@ uv pip install -e .
 ```
 > Alternatively, you can find the corresponding files in the `pyproject.toml` to run them yourself.
 
-Each script will generate a new dataset in the `core/data` folder, that can be used for the training.
+Each script will generate a new dataset in the `core/output` folder, that you can copy in the `core/data` folder to use it for the training.
 
 
 ### 2. Training
