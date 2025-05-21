@@ -100,7 +100,7 @@ def main():
             break
 
         # Save every 10 requests
-        if i % 1000 == 0:
+        if i % 10 == 0:
             df.to_csv(OMDB_CSV_PATH_TEMP, index=False)
             print(f"[SAVE] {i} elements done.")
 
